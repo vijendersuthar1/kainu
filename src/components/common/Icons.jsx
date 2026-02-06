@@ -4,6 +4,7 @@ export const SearchIcon = () => {
   return (
     <div>
       <svg
+        className="cursor-pointer"
         width="24"
         height="24"
         viewBox="0 0 24 24"
@@ -114,6 +115,57 @@ export const NotificationsIcons = ({
           </linearGradient>
         </defs>
       </svg>
+    </div>
+  );
+};
+export const AchivementIcon = () => {
+  return (
+    <>
+      <svg
+        className="cursor-pointer"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg">
+        <g clip-path="url(#clip0_669_1287)">
+          <path
+            d="M12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20Z"
+            fill="#FFC876"
+          />
+          <path
+            d="M12 16.5H9.732L10.868 14.5215H13.132L14.268 16.5H12ZM10.8685 9.478H10.868L9.732 7.5H14.268L13.132 9.478H10.868H10.8685ZM15.868 14.2475H15.867H15.868L14.7315 16.2265L13.5995 14.248H13.6L14.7315 12.269H17L15.868 14.2475ZM8.132 9.748L9.268 7.7695L10.4 9.748L9.268 11.726H7L8.132 9.748ZM10.3995 14.248H10.4L9.268 16.2265L8.132 14.248L7 12.2685H9.268L10.4 14.247L10.3995 14.248ZM15.868 9.748L17 11.7265H14.732L13.5995 9.748L14.7315 7.7695L15.868 9.748Z"
+            fill="white"
+          />
+        </g>
+        <defs>
+          <clipPath id="clip0_669_1287">
+            <rect
+              width="16"
+              height="16"
+              fill="white"
+              transform="translate(4 4)"
+            />
+          </clipPath>
+        </defs>
+      </svg>
+    </>
+  );
+};
+export const ProfileIcon = ({ onClick, className = "" }) => {
+  return (
+    <div
+      onClick={onClick}
+      className={`inline-flex items-center justify-center rounded-full transition-transform duration-200 hover:scale-105 cursor-pointer ${className}`}
+      aria-label="Profile">
+      <div className="bg-[#AC6AFF] rounded-full  shadow-[0_10px_25px_rgba(172,106,255,0.22)] hover:shadow-[0_12px_35px_rgba(172,106,255,0.28)]">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 640 640"
+          className="fill-[#2b2733] w-10 h-10">
+          <path d="M463 448.2C440.9 409.8 399.4 384 352 384L288 384C240.6 384 199.1 409.8 177 448.2C212.2 487.4 263.2 512 320 512C376.8 512 427.8 487.3 463 448.2zM64 320C64 178.6 178.6 64 320 64C461.4 64 576 178.6 576 320C576 461.4 461.4 576 320 576C178.6 576 64 461.4 64 320zM320 336C359.8 336 392 303.8 392 264C392 224.2 359.8 192 320 192C280.2 192 248 224.2 248 264C248 303.8 280.2 336 320 336z" />
+        </svg>
+      </div>
     </div>
   );
 };

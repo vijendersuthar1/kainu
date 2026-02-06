@@ -4,9 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
 import {
+  AchivementIcon,
   GamesCoinIcon,
   InboxIcon,
   NotificationsIcons,
+  ProfileIcon,
   SearchIcon,
 } from "./Icons";
 import { GameAwards } from "./Helper";
@@ -18,6 +20,11 @@ const Header = () => {
   const [notifications, setNotifications] = useState([
     { message: "New reward unlocked", time: "1h ago" },
   ]);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchResults, setSearchResults] = useState([]);
+  const [showSearch, setShowSearch] = useState(false);
+  const searchRef = useRef(null);
+  const inputRef = useRef(null);
   const [showInbox, setShowInbox] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
   const inboxRef = useRef(null);
@@ -39,10 +46,17 @@ const Header = () => {
       ) {
         setShowNotifications(false);
       }
+      if (
+        searchRef.current &&
+        !searchRef.current.contains(e.target) &&
+        showSearch
+      ) {
+        setShowSearch(false);
+      }
     }
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [showInbox, showNotifications]);
+  }, [showInbox, showNotifications, showSearch]);
 
   return (
     <header className="border-b border-[#E4E4E414] bg-[#0E0C15] p-[20px_32px]">
@@ -68,15 +82,83 @@ const Header = () => {
             </div>
           ))}
         </div>
-        <div className="bg-[#252134] text-white rounded-[40px] flex gap-[11.5px] items-center p-[10px_18px] max-w-87 w-full">
-          <SearchIcon />
+        <div
+          ref={searchRef}
+          className="relative bg-[#252134] text-white rounded-[40px] flex gap-[11.5px] items-center p-[10px_18px] max-w-87 w-full max-xl:max-w-30 duration-300">
+          <div
+            className="cursor-pointer"
+            onClick={() => {
+              inputRef.current?.focus();
+              setShowSearch(true);
+            }}>
+            <SearchIcon />
+          </div>
           <input
             type="search"
             name="search"
             id="search"
+            ref={inputRef}
+            value={searchQuery}
+            onChange={(e) => {
+              const q = e.target.value;
+              setSearchQuery(q);
+              const combined = [
+                ...GameAwards.map((g) => ({
+                  type: "award",
+                  text: `${g.gamecoinsdata} coins`,
+                  raw: g,
+                })),
+                ...inboxItems.map((m) => ({
+                  type: "inbox",
+                  text: m.title,
+                  raw: m,
+                })),
+                ...notifications.map((n) => ({
+                  type: "notification",
+                  text: n.message,
+                  raw: n,
+                })),
+              ];
+              if (q.trim().length === 0) {
+                setSearchResults([]);
+                setShowSearch(false);
+                return;
+              }
+              const filtered = combined.filter((it) =>
+                it.text.toLowerCase().includes(q.toLowerCase()),
+              );
+              setSearchResults(filtered);
+              setShowSearch(true);
+            }}
             placeholder="Search"
-            className="outline-none items-center w-full"
+            className="outline-none items-center w-full max-xl:w-13"
+            onKeyDown={(e) => {
+              if (e.key === "Escape") setShowSearch(false);
+            }}
           />
+
+          {showSearch && (
+            <div className="absolute left-0 top-full mt-2 w-full bg-[#0E0C15] border border-[#2b2733] rounded-lg shadow-lg text-white p-2 z-50">
+              {searchResults.length > 0 ? (
+                searchResults.map((r, i) => (
+                  <div
+                    key={i}
+                    onClick={() => {
+                      setSearchQuery(r.text);
+                      setShowSearch(false);
+                    }}
+                    className="px-3 py-2 hover:bg-white/5 rounded cursor-pointer">
+                    <p className="text-sm">{r.text}</p>
+                    <p className="text-xs text-gray-300">{r.type}</p>
+                  </div>
+                ))
+              ) : (
+                <div className="px-3 py-2 text-sm text-gray-300">
+                  No results found
+                </div>
+              )}
+            </div>
+          )}
         </div>
         <div className="flex gap-4 items-center relative">
           <div className="relative">
@@ -152,6 +234,13 @@ const Header = () => {
 ">
             Connect Wallet
           </button>
+        </div>
+        <div className="flex items-center bg-linear-to-r  from-[#ffffff]/1 to-[#ffffff]/20  rounded-e-3xl ">
+          <AchivementIcon />
+          <div className="flex items-center gap-3 ">
+            <p className="text-white">784</p>
+            <ProfileIcon />
+          </div>
         </div>
       </nav>
     </header>
