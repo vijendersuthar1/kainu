@@ -52,18 +52,22 @@ const Header = () => {
             src="/images/kainu-logo.png"
             alt="kainu-logo"
             height={56}
-            width={112}></Image>
+            width={112}
+          ></Image>
+         
         </Link>
         <div className="flex gap-2 items-center">
           {GameAwards.map((items, i) => (
             <div
               key={i}
-              className="bg-linear-to-r from-[rgba(209,54,246,0.24)] to-[rgba(108,93,211,0.24)] flex text-white items-center gap-2 px-3 py-1 rounded-[20px] cursor-pointer">
+              className="bg-linear-to-r from-[rgba(209,54,246,0.24)] to-[rgba(108,93,211,0.24)] flex text-white items-center gap-2 px-3 py-1 rounded-[20px] cursor-pointer"
+            >
               <Image
                 src={items.gamecoins}
                 alt="coins"
                 height={32}
-                width={32}></Image>
+                width={32}
+              ></Image>
               <p className="">{items.gamecoinsdata}</p>
             </div>
           ))}
@@ -87,7 +91,8 @@ const Header = () => {
             {showInbox && (
               <div
                 ref={inboxRef}
-                className="absolute right-0 mt-2 w-72 bg-[#0E0C15] border border-[#2b2733] rounded-lg shadow-lg text-white p-3 z-50">
+                className="absolute right-0 mt-2 w-72 bg-[#0E0C15] border border-[#2b2733] rounded-lg shadow-lg text-white p-3 z-50"
+              >
                 <p className="font-medium mb-2">Inbox</p>
                 {inboxItems.length === 0 ? (
                   <p className="text-sm text-gray-300">No messages</p>
@@ -96,7 +101,8 @@ const Header = () => {
                     {inboxItems.map((it, idx) => (
                       <li
                         key={idx}
-                        className="py-2 border-b border-[#2b2733] last:border-b-0">
+                        className="py-2 border-b border-[#2b2733] last:border-b-0"
+                      >
                         <p className="text-sm">{it.title}</p>
                         <p className="text-xs text-gray-300">{it.time}</p>
                       </li>
@@ -114,7 +120,8 @@ const Header = () => {
             {showNotifications && (
               <div
                 ref={notifRef}
-                className="absolute right-0 mt-2 w-80 bg-[#0E0C15] border border-[#2b2733] rounded-lg shadow-lg text-white p-3 z-50">
+                className="absolute right-0 mt-2 w-80 bg-[#0E0C15] border border-[#2b2733] rounded-lg shadow-lg text-white p-3 z-50"
+              >
                 <p className="font-medium mb-2">Notifications</p>
                 {notifications.length === 0 ? (
                   <p className="text-sm text-gray-300">No notifications</p>
@@ -123,7 +130,8 @@ const Header = () => {
                     {notifications.map((n, i) => (
                       <li
                         key={i}
-                        className="py-2 border-b border-[#2b2733] last:border-b-0">
+                        className="py-2 border-b border-[#2b2733] last:border-b-0"
+                      >
                         <p className="text-sm">{n.message}</p>
                         <p className="text-xs text-gray-300">{n.time}</p>
                       </li>
@@ -149,7 +157,8 @@ const Header = () => {
   cursor-pointer 
   transition-all 
   duration-500
-">
+"
+          >
             Connect Wallet
           </button>
         </div>
